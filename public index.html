@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Anchor — إلى مرساتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <!-- الغلاف -->
+    <section id="cover-screen" class="card cover-card active">
+      <div class="cover-frame">
+        <img src="./anchor-art.png" alt="إلى My Anchor" class="cover-image" />
+      </div>
+      <button id="go-lock-btn" class="btn primary-btn" type="button">افتح الرسالة</button>
+    </section>
+
+    <!-- شاشة كلمة المرور -->
+    <section id="lock-screen" class="card lock-card">
+      <p class="eyebrow">To My Anchor</p>
+      <h1>مكان خاص جدًا</h1>
+      <p class="subtitle">اكتب كلمة المرور اللي متفقين عليها عشان تفتح الحكاية.</p>
+      <form id="unlock-form" class="lock-form">
+        <input id="password-input" type="password" placeholder="كلمة المرور" required autocomplete="off" />
+        <button type="submit" class="btn primary-btn">دخول</button>
+      </form>
+      <p id="lock-error" class="error-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- تجربة الرسالة -->
+    <section id="story-screen" class="card story-card">
+      <header class="story-header">
+        <div>
+          <p class="eyebrow">حكاية لم تكن عابرة</p>
+          <h2 id="page-title"></h2>
+        </div>
+        <span id="page-indicator" class="indicator"></span>
+      </header>
+
+      <!-- مشغل الموسيقى الاختياري -->
+      <div class="music-bar">
+        <span class="music-label">موسيقى الحكاية</span>
+        <div class="music-controls">
+          <button id="play-btn" type="button" class="btn small-btn">تشغيل</button>
+          <button id="pause-btn" type="button" class="btn small-btn">إيقاف</button>
+          <button id="restart-btn" type="button" class="btn small-btn">إعادة</button>
+        </div>
+        <audio id="bg-audio" preload="none" src="./music/song.mp3"></audio>
+      </div>
+
+      <article id="story-content" class="story-content"></article>
+
+      <!-- عداد الوقت الحي -->
+      <section class="counter-box" aria-label="عداد الوقت">
+        <h3>Every Second With You</h3>
+        <p class="counter-sub">كل ثانية معكِ لها حكاية (من 2 مارس 2026 — القاهرة)</p>
+        <div class="counter-grid">
+          <div class="time-unit"><span id="c-months">--</span><small>أشهر</small></div>
+          <div class="time-unit"><span id="c-days">--</span><small>أيام</small></div>
+          <div class="time-unit"><span id="c-hours">--</span><small>ساعات</small></div>
+          <div class="time-unit"><span id="c-minutes">--</span><small>دقائق</small></div>
+          <div class="time-unit"><span id="c-seconds">--</span><small>ثواني</small></div>
+        </div>
+      </section>
+
+      <footer class="story-nav">
+        <button id="prev-btn" type="button" class="btn ghost-btn">السابق</button>
+        <button id="next-btn" type="button" class="btn primary-btn">التالي</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
