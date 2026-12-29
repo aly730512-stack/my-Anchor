@@ -68,25 +68,14 @@ function showScreen(target) {
 
 goLockBtn.addEventListener("click", () => showScreen(lockScreen));
 
-unlockForm.addEventListener("submit", async (e) => {
+unlockForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  lockError.textContent = "جاري التحقق...";
-  try {
-    const res = await fetch("/api/unlock", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: passwordInput.value })
-    });
-    const data = await res.json();
-    if (res.ok && data.ok) {
-      lockError.textContent = "";
-      renderPage(0);
-      showScreen(storyScreen);
-    } else {
-      lockError.textContent = data.message || "كلمة المرور غير صحيحة.";
-    }
-  } catch {
-    lockError.textContent = "مشكلة في الاتصال، حاول مرة أخرى.";
+  if (passwordInput.value.trim() === "my-anchor") {
+    lockError.textContent = "";
+    renderPage(0);
+    showScreen(storyScreen);
+  } else {
+    lockError.textContent = "كلمة المرور غير صحيحة.";
   }
 });
 
